@@ -2,6 +2,7 @@
 import json
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parent.parent
 catalog = json.loads((root / 'projects.json').read_text())
@@ -14,6 +15,26 @@ for project in catalog['projects']:
         raise ValueError(f'Invalid or duplicate project ID: {key}')
     ids.add(key)
     name, description, category = map(escape, (project['name'], project['description'], project['category']))
+    title = f'<h2 id="title-{key}">{name}</h2>'
+    site_link = ''
+    if site := project.get('site_card'):
+        url = site['url']
+        parsed = urlsplit(url)
+        if parsed.scheme != 'https' or not parsed.netloc:
+            raise ValueError(f'Invalid project site URL: {url}')
+        image = site['image']
+        src = image['src']
+        if not src.startswith('assets/projects/') or not (root / src).is_file():
+            raise ValueError(f'Missing local site card image: {src}')
+        title = f'''<a class="project-site-card" href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{name}のサイトを開く（別タブ）">
+            <img src="{escape(src, quote=True)}" alt="{escape(image['alt'], quote=True)}" width="{int(image['width'])}" height="{int(image['height'])}" loading="lazy" decoding="async">
+            <div class="project-site-copy">
+              <span class="project-site-domain">{escape(parsed.netloc)} <span aria-hidden="true">↗︎</span></span>
+              <h2 id="title-{key}">{escape(site['title'])}</h2>
+              <p>{escape(site['description'])}</p>
+            </div>
+          </a>'''
+        site_link = f'<a class="work-link" href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗︎</span></a>'
     links = []
     for link in project['links']:
         external = link['url'].startswith('https://')
@@ -25,7 +46,7 @@ for project in catalog['projects']:
           <p>{description}</p>
           <div class="tags" aria-label="用途"><span class="tag">{category}</span></div>
           <button class="work-open" type="button" data-project="{key}" aria-haspopup="dialog" aria-controls="project-{key}" aria-label="{name}の詳しい紹介を見る" hidden>詳しく見る <span aria-hidden="true">＋</span></button>
-          <noscript>{' '.join(links)}</noscript>
+          <noscript>{' '.join(filter(None, [site_link, *links]))}</noscript>
         </article>''')
     details = '\n'.join(f'<section class="project-detail"><h3>{escape(item["heading"])}</h3><p>{escape(item["text"])}</p></section>' for item in project.get('details', []))
     figures = []
@@ -44,7 +65,7 @@ for project in catalog['projects']:
     dialogs.append(f'''      <dialog class="project-dialog" id="project-{key}" aria-labelledby="title-{key}">
         <div class="dialog-toolbar"><span class="tag">{category}</span><button class="dialog-close" type="button" autofocus aria-label="{name}の紹介を閉じる"><span aria-hidden="true">×</span></button></div>
         <div class="dialog-content">
-          <h2 id="title-{key}">{name}</h2>
+          {title}
           {gallery}
           <p class="project-intro">{description}</p>
           {details}

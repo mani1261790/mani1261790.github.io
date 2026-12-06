@@ -24,4 +24,6 @@
 
 動画は `videos` に `src`・`poster`・`alt`・`caption`・`width`・`height` を指定します。MP4とポスター画像を `assets/projects/` に置きます。動画は再生操作をしたときに読み込み、紹介モーダルを閉じると一時停止します。
 
+`site_card` に `url`・`title`・`description`・`image`（`src`・`alt`・`width`・`height`）を指定すると、紹介モーダルの先頭にLPのSNSカードを表示します。画像と文面は公開LPのOGPを使用し、画像は `assets/projects/` に保存します。カード全体がリンクになり、同じURLのテキストリンクは `links` から外します。
+
 2026-11-07追加分：PhotoTexteの比較画面とNoemaのスマホ画面を掲載。Noemaトップ・25分タイマー・ToolUseProxyの公開デモログは公開サイトを撮影。Vidarrは公開リポジトリの `docs/branding/vidarr-logo-1024.png`、ノート用紙は既存の配布PDFの1ページ目を使用しています。

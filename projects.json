@@ -149,10 +149,6 @@
       "category": "日常の道具",
       "links": [
         {
-          "label": "サイトを見る",
-          "url": "https://mani1261790.github.io/NotchCompressor/"
-        },
-        {
           "label": "ソースコード",
           "url": "https://github.com/mani1261790/NotchCompressor"
         }
@@ -175,18 +171,24 @@
           "heading": "試験版について",
           "text": "SwiftUIで作ったmacOS向けアプリです。圧縮が成功すると元ファイルを置き換える仕様のため、利用前に公開リポジトリの説明と試験版の制限を確認してください。"
         }
-      ]
+      ],
+      "site_card": {
+        "url": "https://mani1261790.github.io/NotchCompressor/",
+        "title": "NotchCompressor — 動画も、画像も、音声も。ノッチから小さく。",
+        "description": "動画・画像・音声をノッチへドロップして圧縮。MOV・MP4・M4V、JPEG・PNG、AAC音声のM4Aに対応するMacアプリ。",
+        "image": {
+          "src": "assets/projects/notchcompressor-social-card.png",
+          "alt": "NotchCompressorのアプリアイコンとロゴ",
+          "width": 1200,
+          "height": 600
+        }
+      }
     },
     {
       "name": "Lunamo",
       "description": "Pythonのコード・実行結果・説明文をひとつのノートにまとめられる、Mac向けのmarimoアプリ。Python環境を同梱していて、手元のノートを開いてそのまま編集・実行できます。",
       "category": "開発支援",
-      "links": [
-        {
-          "label": "ダウンロード",
-          "url": "https://mani1261790.github.io/Lunamo/"
-        }
-      ],
+      "links": [],
       "id": "lunamo",
       "details": [
         {
@@ -207,7 +209,18 @@
           "width": 600,
           "height": 420
         }
-      ]
+      ],
+      "site_card": {
+        "url": "https://mani1261790.github.io/Lunamo/",
+        "title": "Lunamo — Mac用のPythonノートエディタ",
+        "description": "MacのネイティブUIでPythonノートを編集・実行できるアプリ",
+        "image": {
+          "src": "assets/projects/lunamo-social-card.png",
+          "alt": "三日月のアプリアイコンと「Lunamo」のロゴ。",
+          "width": 1200,
+          "height": 600
+        }
+      }
     },
     {
       "name": "Vidarr",
