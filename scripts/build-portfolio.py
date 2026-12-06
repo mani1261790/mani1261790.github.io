@@ -34,6 +34,12 @@ for project in catalog['projects']:
         if not src.startswith('assets/projects/') or not (root / src).is_file():
             raise ValueError(f'Missing local project image: {src}')
         figures.append(f'''<figure class="project-image"><a href="{escape(src, quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{escape(image['alt'], quote=True)}（画像を別タブで開く）"><img src="{escape(src, quote=True)}" alt="{escape(image['alt'], quote=True)}" width="{int(image['width'])}" height="{int(image['height'])}" loading="lazy" decoding="async"></a><figcaption>{escape(image['caption'])} <span aria-hidden="true">↗︎</span></figcaption></figure>''')
+    for video in project.get('videos', []):
+        src, poster = video['src'], video['poster']
+        for asset in (src, poster):
+            if not asset.startswith('assets/projects/') or not (root / asset).is_file():
+                raise ValueError(f'Missing local project video asset: {asset}')
+        figures.append(f'''<figure class="project-video"><video controls playsinline muted preload="none" poster="{escape(poster, quote=True)}" width="{int(video['width'])}" height="{int(video['height'])}" aria-label="{escape(video['alt'], quote=True)}"><source src="{escape(src, quote=True)}" type="video/mp4"><a href="{escape(src, quote=True)}">動画を開く</a></video><figcaption>{escape(video['caption'])}</figcaption></figure>''')
     gallery = f'<div class="project-gallery">{"".join(figures)}</div>' if figures else ''
     dialogs.append(f'''      <dialog class="project-dialog" id="project-{key}" aria-labelledby="title-{key}">
         <div class="dialog-toolbar"><span class="tag">{category}</span><button class="dialog-close" type="button" autofocus aria-label="{name}の紹介を閉じる"><span aria-hidden="true">×</span></button></div>

@@ -22,4 +22,6 @@
 
 `projects.json` の `images` に `src`・`alt`・`caption`・`width`・`height` を指定すると、紹介モーダルの冒頭に画像が表示されます。画像は `assets/projects/` に置きます。原寸画像は別タブで開き、紹介モーダルの位置を保持します。
 
+動画は `videos` に `src`・`poster`・`alt`・`caption`・`width`・`height` を指定します。MP4とポスター画像を `assets/projects/` に置きます。動画は再生操作をしたときに読み込み、紹介モーダルを閉じると一時停止します。
+
 2026-11-07追加分：PhotoTexteの比較画面とNoemaのスマホ画面を掲載。Noemaトップ・25分タイマー・ToolUseProxyの公開デモログは公開サイトを撮影。Vidarrは公開リポジトリの `docs/branding/vidarr-logo-1024.png`、ノート用紙は既存の配布PDFの1ページ目を使用しています。

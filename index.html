@@ -443,14 +443,16 @@
     .dialog-content { padding: 30px 36px 36px; overflow-wrap: anywhere; }
     .dialog-content h2 { font-size: clamp(1.5rem, 5vw, 2rem); margin-bottom: 20px; }
     .project-gallery { display: grid; gap: 18px; margin: 4px 0 28px; }
-    .project-image { margin: 0; min-width: 0; }
+    .project-image, .project-video { margin: 0; min-width: 0; }
     .project-image a {
       display: flex; justify-content: center; padding: 12px;
       background: rgba(210, 230, 245, 0.06); border: 1px solid var(--line);
       border-radius: 16px; cursor: zoom-in;
     }
     .project-image img { display: block; width: auto; height: auto; max-width: 100%; max-height: 440px; object-fit: contain; border-radius: 8px; }
-    .project-image figcaption { color: var(--text-sub); font-size: 0.8rem; margin-top: 8px; }
+    .project-image figcaption, .project-video figcaption { color: var(--text-sub); font-size: 0.8rem; margin-top: 8px; }
+    .project-video video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #16151d; }
+    .project-video video:focus-visible { outline: 2px solid #b8ddff; outline-offset: 3px; }
     .project-image a:focus-visible { outline: 2px solid #b8ddff; outline-offset: 3px; }
     .project-intro { color: var(--text-sub); line-height: 1.9; }
     .project-detail { margin: 28px 0 0; }
@@ -910,6 +912,11 @@
             <time class="career-date" datetime="2026-07">2026年7月</time>
             <p>AIエンジニアリング実践講座 2026 トライアルプログラム 修了</p>
           </li>
+          <li class="career-item">
+            <time class="career-date" datetime="2026-12">2026年12月</time>
+            <p>PDAなかもずで登壇</p>
+            <p class="career-detail">「AIっぽいデザインの原因」を発表。文章・Web・スライドの実例をもとに、AIの出力が依頼した人の意図とどこでずれるのか、どう直せば伝わるのかを参加者と考えた。</p>
+          </li>
         </ol>
       </div>
     </section>
@@ -955,19 +962,27 @@
         </article>
 
         <article class="work-card">
+          <h3>NotchCompressor</h3>
+          <p>兄のパソコンにたまった録画を、手間なく圧縮できるように作ったmacOSアプリ。動画を画面上端のノッチ付近へドロップして使います。</p>
+          <div class="tags" aria-label="用途"><span class="tag">日常の道具</span></div>
+          <button class="work-open" type="button" data-project="notchcompressor" aria-haspopup="dialog" aria-controls="project-notchcompressor" aria-label="NotchCompressorの詳しい紹介を見る" hidden>詳しく見る <span aria-hidden="true">＋</span></button>
+          <noscript><a class="work-link" href="https://mani1261790.github.io/NotchCompressor/" target="_blank" rel="noopener noreferrer">サイトを見る <span aria-hidden="true">↗︎</span></a> <a class="work-link" href="https://github.com/mani1261790/NotchCompressor" target="_blank" rel="noopener noreferrer">ソースコード <span aria-hidden="true">↗︎</span></a></noscript>
+        </article>
+
+        <article class="work-card">
+          <h3>Lunamo</h3>
+          <p>Pythonのコード・実行結果・説明文をひとつのノートにまとめられる、Mac向けのmarimoアプリ。Python環境を同梱していて、手元のノートを開いてそのまま編集・実行できます。</p>
+          <div class="tags" aria-label="用途"><span class="tag">開発支援</span></div>
+          <button class="work-open" type="button" data-project="lunamo" aria-haspopup="dialog" aria-controls="project-lunamo" aria-label="Lunamoの詳しい紹介を見る" hidden>詳しく見る <span aria-hidden="true">＋</span></button>
+          <noscript><a class="work-link" href="https://mani1261790.github.io/Lunamo/" target="_blank" rel="noopener noreferrer">ダウンロード <span aria-hidden="true">↗︎</span></a></noscript>
+        </article>
+
+        <article class="work-card">
           <h3>Vidarr</h3>
           <p>小学生の頃から好きだったブラウザのジェスチャー操作を、また使いたくて作ったSwift製のブラウザです。</p>
           <div class="tags" aria-label="用途"><span class="tag">日常の道具</span></div>
           <button class="work-open" type="button" data-project="vidarr" aria-haspopup="dialog" aria-controls="project-vidarr" aria-label="Vidarrの詳しい紹介を見る" hidden>詳しく見る <span aria-hidden="true">＋</span></button>
           <noscript><a class="work-link" href="https://github.com/mani1261790/Vidarr" target="_blank" rel="noopener noreferrer">ソースコード <span aria-hidden="true">↗︎</span></a></noscript>
-        </article>
-
-        <article class="work-card">
-          <h3>NotchCompressor</h3>
-          <p>兄のパソコンにたまった録画を、手間なく圧縮できるように作ったmacOSアプリ。動画を画面上端のノッチ付近へドロップして使います。</p>
-          <div class="tags" aria-label="用途"><span class="tag">日常の道具</span></div>
-          <button class="work-open" type="button" data-project="notchcompressor" aria-haspopup="dialog" aria-controls="project-notchcompressor" aria-label="NotchCompressorの詳しい紹介を見る" hidden>詳しく見る <span aria-hidden="true">＋</span></button>
-          <noscript><a class="work-link" href="https://github.com/mani1261790/NotchCompressor" target="_blank" rel="noopener noreferrer">ソースコード <span aria-hidden="true">↗︎</span></a></noscript>
         </article>
 
         <article class="work-card">
@@ -1104,17 +1119,6 @@
 
         </div>
       </dialog>
-      <dialog class="project-dialog" id="project-vidarr" aria-labelledby="title-vidarr">
-        <div class="dialog-toolbar"><span class="tag">日常の道具</span><button class="dialog-close" type="button" autofocus aria-label="Vidarrの紹介を閉じる"><span aria-hidden="true">×</span></button></div>
-        <div class="dialog-content">
-          <h2 id="title-vidarr">Vidarr</h2>
-          <div class="project-gallery"><figure class="project-image"><a href="assets/projects/vidarr-logo.png" target="_blank" rel="noopener noreferrer" aria-label="青い円にVを描いたVidarrのアプリアイコン（画像を別タブで開く）"><img src="assets/projects/vidarr-logo.png" alt="青い円にVを描いたVidarrのアプリアイコン" width="1024" height="1024" loading="lazy" decoding="async"></a><figcaption>Vidarrのアプリアイコン <span aria-hidden="true">↗︎</span></figcaption></figure></div>
-          <p class="project-intro">小学生の頃から好きだったブラウザのジェスチャー操作を、また使いたくて作ったSwift製のブラウザです。</p>
-          <section class="project-detail"><h3>好きだった操作を、また使いたくて</h3><p>小学5年生の頃から、Sleipnirというブラウザを使っていました。特に気に入っていたのがジェスチャー操作です。その後、Macで使えなくなってしまい、あの操作をまた使いたくて、自分用のブラウザを個人で作り始めました。</p></section>
-<section class="project-detail"><h3>タブを一つだけ切り替える難しさ</h3><p>実装で苦労したのは、ジェスチャーでのタブ切り替えです。一つ隣のタブに移るつもりが、操作の惰性で二つ隣まで移ってしまうことがありました。</p></section>
-          <div class="project-links"><a class="work-link" href="https://github.com/mani1261790/Vidarr" target="_blank" rel="noopener noreferrer">ソースコード <span aria-hidden="true">↗︎</span></a></div>
-        </div>
-      </dialog>
       <dialog class="project-dialog" id="project-notchcompressor" aria-labelledby="title-notchcompressor">
         <div class="dialog-toolbar"><span class="tag">日常の道具</span><button class="dialog-close" type="button" autofocus aria-label="NotchCompressorの紹介を閉じる"><span aria-hidden="true">×</span></button></div>
         <div class="dialog-content">
@@ -1125,7 +1129,28 @@
 <section class="project-detail"><h3>面倒にならない操作にする</h3><p>右クリックしてメニューを選ぶなどの手間が増えると、たぶん面倒になって使わなくなると思いました。なるべく簡単にできる操作を考え、ドラッグ＆ドロップを選びました。ノッチのところへファイルを持っていく、という動きに揃えています。</p></section>
 <section class="project-detail"><h3>録画したファイルをそのまま渡す</h3><p>録画したMP4ファイルなどをノッチ付近へドロップすると、自動で圧縮します。撮った動画をそのままため込まず、圧縮して整理するために使うアプリです。ドロップする位置で、画質のみ・画質と音質・音質のみの圧縮を選べます。複数の動画をまとめて処理でき、進捗と結果はメニューバーから確認できます。</p></section>
 <section class="project-detail"><h3>試験版について</h3><p>SwiftUIで作ったmacOS向けアプリです。圧縮が成功すると元ファイルを置き換える仕様のため、利用前に公開リポジトリの説明と試験版の制限を確認してください。</p></section>
-          <div class="project-links"><a class="work-link" href="https://github.com/mani1261790/NotchCompressor" target="_blank" rel="noopener noreferrer">ソースコード <span aria-hidden="true">↗︎</span></a></div>
+          <div class="project-links"><a class="work-link" href="https://mani1261790.github.io/NotchCompressor/" target="_blank" rel="noopener noreferrer">サイトを見る <span aria-hidden="true">↗︎</span></a> <a class="work-link" href="https://github.com/mani1261790/NotchCompressor" target="_blank" rel="noopener noreferrer">ソースコード <span aria-hidden="true">↗︎</span></a></div>
+        </div>
+      </dialog>
+      <dialog class="project-dialog" id="project-lunamo" aria-labelledby="title-lunamo">
+        <div class="dialog-toolbar"><span class="tag">開発支援</span><button class="dialog-close" type="button" autofocus aria-label="Lunamoの紹介を閉じる"><span aria-hidden="true">×</span></button></div>
+        <div class="dialog-content">
+          <h2 id="title-lunamo">Lunamo</h2>
+          <div class="project-gallery"><figure class="project-video"><video controls playsinline muted preload="none" poster="assets/projects/lunamo-demo-poster.jpg" width="600" height="420" aria-label="Lunamoで単価を800円から1,000円に変更し、再実行して合計が2,400円から3,000円に更新される操作"><source src="assets/projects/lunamo-demo.mp4" type="video/mp4"><a href="assets/projects/lunamo-demo.mp4">動画を開く</a></video><figcaption>単価を800円から1,000円へ書き換えて再実行。合計が2,400円から3,000円に更新されます。（12秒・無音）</figcaption></figure></div>
+          <p class="project-intro">Pythonのコード・実行結果・説明文をひとつのノートにまとめられる、Mac向けのmarimoアプリ。Python環境を同梱していて、手元のノートを開いてそのまま編集・実行できます。</p>
+
+          <div class="project-links"><a class="work-link" href="https://mani1261790.github.io/Lunamo/" target="_blank" rel="noopener noreferrer">ダウンロード <span aria-hidden="true">↗︎</span></a></div>
+        </div>
+      </dialog>
+      <dialog class="project-dialog" id="project-vidarr" aria-labelledby="title-vidarr">
+        <div class="dialog-toolbar"><span class="tag">日常の道具</span><button class="dialog-close" type="button" autofocus aria-label="Vidarrの紹介を閉じる"><span aria-hidden="true">×</span></button></div>
+        <div class="dialog-content">
+          <h2 id="title-vidarr">Vidarr</h2>
+          <div class="project-gallery"><figure class="project-image"><a href="assets/projects/vidarr-logo.png" target="_blank" rel="noopener noreferrer" aria-label="青い円にVを描いたVidarrのアプリアイコン（画像を別タブで開く）"><img src="assets/projects/vidarr-logo.png" alt="青い円にVを描いたVidarrのアプリアイコン" width="1024" height="1024" loading="lazy" decoding="async"></a><figcaption>Vidarrのアプリアイコン <span aria-hidden="true">↗︎</span></figcaption></figure></div>
+          <p class="project-intro">小学生の頃から好きだったブラウザのジェスチャー操作を、また使いたくて作ったSwift製のブラウザです。</p>
+          <section class="project-detail"><h3>好きだった操作を、また使いたくて</h3><p>小学5年生の頃から、Sleipnirというブラウザを使っていました。特に気に入っていたのがジェスチャー操作です。その後、Macで使えなくなってしまい、あの操作をまた使いたくて、自分用のブラウザを個人で作り始めました。</p></section>
+<section class="project-detail"><h3>タブを一つだけ切り替える難しさ</h3><p>実装で苦労したのは、ジェスチャーでのタブ切り替えです。一つ隣のタブに移るつもりが、操作の惰性で二つ隣まで移ってしまうことがありました。</p></section>
+          <div class="project-links"><a class="work-link" href="https://github.com/mani1261790/Vidarr" target="_blank" rel="noopener noreferrer">ソースコード <span aria-hidden="true">↗︎</span></a></div>
         </div>
       </dialog>
       <dialog class="project-dialog" id="project-aituber" aria-labelledby="title-aituber">
@@ -1275,6 +1300,7 @@
       });
       dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
       dialog.addEventListener('close', () => {
+        dialog.querySelectorAll('video').forEach((video) => video.pause());
         document.body.classList.remove('dialog-open');
         button.focus({ preventScroll: true });
       });
