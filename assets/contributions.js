@@ -4,6 +4,9 @@
   const container = document.querySelector('.calendar-scroll');
   const status = document.getElementById('calendar-status');
   if (!container || !status) return;
+  const showLatest = () => { container.scrollLeft = container.scrollWidth; };
+  // Show recent days immediately, including when only the saved snapshot is available.
+  showLatest();
   const snapshot = status.dataset.snapshot;
   status.textContent = `更新を確認中 · 保存データ：${snapshot}取得（UTC）`;
   const controller = new AbortController();
@@ -68,7 +71,10 @@
     svg.append(text(742, 190, '少'));
     colors.forEach((_, i) => svg.append(square(766 + i * 19, 179, i)));
     svg.append(text(868, 190, '多'));
+    const wasAtLatest = container.scrollWidth - container.clientWidth - container.scrollLeft <= 1;
     container.replaceChildren(svg);
+    // Keep a visitor's position if they have already scrolled back to older days.
+    if (wasAtLatest) showLatest();
     document.getElementById('contribution-count').textContent = total.toLocaleString('ja-JP');
     const dateLabel = day => `${day.getUTCFullYear()}年${day.getUTCMonth() + 1}月${day.getUTCDate()}日`;
     document.getElementById('calendar-period').textContent = `${dateLabel(first)} 〜 ${dateLabel(last)} · 左から右へ、1列が1週間`;
