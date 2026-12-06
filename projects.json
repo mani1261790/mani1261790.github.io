@@ -188,13 +188,22 @@
         }
       ],
       "id": "lunamo",
-      "details": [],
+      "details": [
+        {
+          "heading": "作ったきっかけ",
+          "text": "Colabがあまり好きではなく、Appleらしいデザインで.ipynbを使えたらいいな、と思ったのが始まりです。最初に考えていたのは、JupyterのノートをMacのアプリで扱うことでした。"
+        },
+        {
+          "heading": "marimoを知って、作りたいものが変わった",
+          "text": "その後、marimoの便利さを知り、.ipynbとは違うノート形式にも惹かれました。欲しいものも、.ipynbを開くアプリから、marimoをAppleらしいデザインで使えるアプリへと変わっていきました。それなら自分で作ってしまおう、と開発したのがLunamoです。"
+        }
+      ],
       "videos": [
         {
           "src": "assets/projects/lunamo-demo.mp4",
           "poster": "assets/projects/lunamo-demo-poster.jpg",
           "alt": "Lunamoで単価を800円から1,000円に変更し、再実行して合計が2,400円から3,000円に更新される操作",
-          "caption": "単価を800円から1,000円へ書き換えて再実行。合計が2,400円から3,000円に更新されます。（12秒・無音）",
+          "caption": "コードを直して実行し、すぐ下の結果で確かめる。考えたことも、同じノートに残せます。",
           "width": 600,
           "height": 420
         }
