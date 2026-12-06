@@ -353,21 +353,20 @@
       font-size: 1.05rem;
     }
 
-    .timeline ul {
-      list-style: none;
+    .timeline ol {
+      list-style: decimal;
+      padding-inline-start: 1.5em;
       display: grid;
       gap: 11px;
     }
 
     .timeline li {
       padding: 4px 0;
+      color: var(--text-sub);
     }
 
-    .timeline .step-label {
-      display: inline-block;
-      margin-bottom: 2px;
+    .timeline li::marker {
       color: #c7d8ef;
-      font-size: 0.84rem;
     }
 
     #career { scroll-margin-top: 110px; }
@@ -800,20 +799,11 @@
 
         <div class="timeline">
           <h3>制作の流れ</h3>
-          <ul>
-            <li>
-              <span class="step-label">1</span>
-              <p>生活や勉強で、何に困っているかを整理する</p>
-            </li>
-            <li>
-              <span class="step-label">2</span>
-              <p>必要な機能と画面を作り、実際に使ってみる</p>
-            </li>
-            <li>
-              <span class="step-label">3</span>
-              <p>使う人の意見も聞き、機能や操作を直す</p>
-            </li>
-          </ul>
+          <ol>
+            <li>生活や勉強で、何に困っているかを整理する</li>
+            <li>必要な機能と画面を作り、実際に使ってみる</li>
+            <li>使う人の意見も聞き、機能や操作を直す</li>
+          </ol>
         </div>
       </article>
 
