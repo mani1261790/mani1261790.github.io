@@ -63,10 +63,10 @@ for day, level, count in rows:
     if day.day == 1 or (offset == 0 and day.day <= 7):
         svg.append(f'<text x="{x}" y="14" fill="#d0d5df" font-size="11">{day.year}年</text>')
         svg.append(f'<text x="{x}" y="31" fill="#d0d5df" font-size="12">{day.month}月</text>')
-    svg.append(f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="{colors[level]}" stroke="rgba(220,240,250,0.12)" stroke-width="0.6"><title>{day}：{count} contributions</title></rect>')
+    svg.append(f'<use href="#activity-cell" x="{x}" y="{y}" fill="{colors[level]}" stroke="rgba(220,240,250,0.12)" stroke-width="0.6"><title>{day}：{count} contributions</title></use>')
 svg.append('<text x="742" y="190" fill="#d0d5df" font-size="12">少</text>')
 for level, color in enumerate(colors):
-    svg.append(f'<rect x="{766+level*19}" y="179" width="12" height="12" rx="3" fill="{color}" stroke="rgba(220,240,250,0.12)" stroke-width="0.6"/>')
+    svg.append(f'<use href="#activity-cell" x="{766+level*19}" y="179" fill="{color}" stroke="rgba(220,240,250,0.12)" stroke-width="0.6"/>')
 svg.append('<text x="868" y="190" fill="#d0d5df" font-size="12">多</text></svg>')
 updated = datetime.now(timezone.utc).strftime('%Y-%m-%d')
 block = f'''    <section class="panel contributions" aria-labelledby="contributions-heading">

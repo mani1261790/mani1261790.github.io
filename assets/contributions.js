@@ -54,7 +54,7 @@
     svg.append(node('title', {id: 'calendar-title'}, 'GitHubの活動カレンダー'));
     svg.append(node('desc', {id: 'calendar-desc'}, `${rows[0].date}から${rows.at(-1).date}まで。左から右へ時間が進み、1列が1週間です。水色がはっきり見える日ほど活動量が多くなります。`));
     const text = (x, y, value, size = 12) => node('text', {x, y, fill: '#d0d5df', 'font-size': size}, value);
-    const square = (x, y, level) => node('rect', {x, y, width: 12, height: 12, rx: 3, fill: colors[level], stroke: 'rgba(220,240,250,0.12)', 'stroke-width': 0.6});
+    const square = (x, y, level) => node('use', {href: '#activity-cell', x, y, fill: colors[level], stroke: 'rgba(220,240,250,0.12)', 'stroke-width': 0.6});
     for (const [label, y] of [['月', 75], ['水', 107], ['金', 139]]) svg.append(text(0, y, label));
     rows.forEach((row, offset) => {
       const day = new Date(`${row.date}T00:00:00Z`);
@@ -64,9 +64,9 @@
         svg.append(text(x, 14, `${day.getUTCFullYear()}年`, 11));
         svg.append(text(x, 31, `${day.getUTCMonth() + 1}月`));
       }
-      const rect = square(x, 46 + day.getUTCDay() * 16, row.level);
-      rect.append(node('title', {}, `${row.date}：${row.count} contributions`));
-      svg.append(rect);
+      const cell = square(x, 46 + day.getUTCDay() * 16, row.level);
+      cell.append(node('title', {}, `${row.date}：${row.count} contributions`));
+      svg.append(cell);
     });
     svg.append(text(742, 190, '少'));
     colors.forEach((_, i) => svg.append(square(766 + i * 19, 179, i)));
