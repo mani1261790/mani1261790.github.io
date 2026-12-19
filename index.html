@@ -435,14 +435,24 @@
       margin: auto; width: min(720px, calc(100% - 32px));
       max-height: calc(100dvh - 48px); padding: 0;
       color: var(--text-main); background: rgba(28, 26, 38, 0.94);
-      border: 1px solid rgba(220, 235, 255, 0.25); border-radius: var(--radius-lg);
+      border: 0; border-radius: var(--radius-lg);
+      overflow: hidden;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
       overscroll-behavior: contain;
     }
-    .project-dialog[open] { animation: dialog-in 180ms ease-out; }
+    .project-dialog[open] {
+      display: flex; flex-direction: column;
+      animation: dialog-in 180ms ease-out;
+    }
+    /* Paint one continuous rim above both the toolbar and the scrolling body. */
+    .project-dialog::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      border: 1px solid rgba(220, 235, 255, 0.25);
+      border-radius: inherit; corner-shape: inherit;
+    }
     .project-dialog::backdrop { background: rgba(8, 7, 14, 0.65); backdrop-filter: blur(6px); }
     .dialog-toolbar {
-      position: sticky; top: 0; z-index: 1; display: flex;
+      flex: none; display: flex;
       align-items: center; justify-content: space-between; gap: 16px;
       padding: 16px 28px; background: rgba(28, 26, 38, 0.96);
       border-bottom: 1px solid var(--line);
@@ -455,7 +465,10 @@
     .dialog-close span { font-size: 1.5rem; line-height: 1; }
     .dialog-close:hover { background: rgba(255,255,255,0.12); }
     .dialog-close:focus-visible, .project-links a:focus-visible { outline: 2px solid #b8ddff; outline-offset: 3px; }
-    .dialog-content { padding: 30px 36px 36px; overflow-wrap: anywhere; }
+    .dialog-content {
+      padding: 30px 36px 36px; overflow-wrap: anywhere;
+      overflow-y: auto; overscroll-behavior: contain;
+    }
     .dialog-content h2 { font-size: clamp(1.5rem, 5vw, 2rem); margin-bottom: 20px; }
     .project-site-card {
       display: block; margin-bottom: 28px; overflow: hidden;
@@ -1332,7 +1345,7 @@
       button.hidden = false;
       button.addEventListener('click', () => {
         dialog.showModal();
-        dialog.scrollTop = 0;
+        dialog.querySelector('.dialog-content').scrollTop = 0;
         document.body.classList.add('dialog-open');
       });
       dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
