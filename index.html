@@ -73,7 +73,6 @@
       position: fixed;
       pointer-events: none;
       z-index: -1;
-      filter: blur(4px);
     }
 
     body::before {
@@ -81,7 +80,7 @@
       height: 42vw;
       top: -12vw;
       right: -8vw;
-      background: radial-gradient(circle at center, rgba(255, 143, 112, 0.36), rgba(255, 143, 112, 0));
+      background: radial-gradient(circle closest-side at center, rgba(255, 143, 112, 0.36), rgba(255, 143, 112, 0));
       animation: drift 13s ease-in-out infinite;
     }
 
@@ -90,7 +89,7 @@
       height: 46vw;
       left: -14vw;
       bottom: -14vw;
-      background: radial-gradient(circle at center, rgba(73, 182, 255, 0.32), rgba(73, 182, 255, 0));
+      background: radial-gradient(circle closest-side at center, rgba(73, 182, 255, 0.32), rgba(73, 182, 255, 0));
       animation: drift 16s ease-in-out infinite reverse;
     }
 
@@ -116,9 +115,9 @@
       margin: 14px auto 28px;
       width: min(1120px, 94vw);
       border: 1px solid var(--line);
-      background: rgba(8, 8, 11, 0.56);
-      -webkit-backdrop-filter: blur(18px);
-      backdrop-filter: blur(18px);
+      /* Keep the sticky surface in one paint layer so a rectangular blur
+         cannot leak past its curved border while scrolling. */
+      background: linear-gradient(110deg, #170f19, #211922 65%, #302125);
       border-radius: 999px;
       box-shadow: var(--shadow-md);
       display: flex;
@@ -223,8 +222,6 @@
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       background: var(--surface);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
       box-shadow: var(--shadow-lg);
     }
 
@@ -275,8 +272,6 @@
       background: rgba(120, 195, 225, 0.12);
       color: #dcf2ff;
       border-color: rgba(170, 218, 240, 0.36);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
     }
 
     .btn-ghost {
@@ -442,7 +437,6 @@
       color: var(--text-main); background: rgba(28, 26, 38, 0.94);
       border: 1px solid rgba(220, 235, 255, 0.25); border-radius: var(--radius-lg);
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
-      -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
       overscroll-behavior: contain;
     }
     .project-dialog[open] { animation: dialog-in 180ms ease-out; }
@@ -510,7 +504,6 @@
     .contributions {
       background: rgba(185, 210, 230, 0.07);
       border-color: rgba(220, 235, 245, 0.23);
-      -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
     }
     .contributions .section-heading { align-items: baseline; }
